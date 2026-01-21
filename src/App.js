@@ -1,23 +1,19 @@
-import logo from './logo.svg';
+import React, { useState } from "react";
+import StudentForm from "./StudentForm";
+import StudentList from "./StudentList";
 import './App.css';
 
 function App() {
+  const [students, setStudents] = useState([]);
+
+  const addStudent = (student) => {
+    setStudents([...students, student]);
+  };
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div  className="app-container">
+      <h2>Student Manager</h2>
+      <StudentForm addStudent={addStudent} />
+      <StudentList students={students} />
     </div>
   );
 }
